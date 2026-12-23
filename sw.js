@@ -1,4 +1,4 @@
-const prefix='qb-lock-'+self.registration.scope,cacheName=prefix+'7f7733919bd8cfba'
+const prefix='qb-lock-'+self.registration.scope,cacheName=prefix+'68a81b6764524d70'
 const root=new URL(self.registration.scope)
 const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -7,7 +7,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   const url=new URL(name,root)
   const res=await fetch(url,{cache:'reload'})
   if(!res.ok||res.redirected)throw Error('Incomplete release')
-  if(name==='index.html'&&!(await res.clone().text()).includes('data-build="7f7733919bd8cfba"'))throw Error('Release mismatch')
+  if(name==='index.html'&&!(await res.clone().text()).includes('data-build="68a81b6764524d70"'))throw Error('Release mismatch')
   await cache.put(url,res)
  }))
  await self.skipWaiting()
@@ -16,7 +16,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim()
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k)
 })()))
-self.addEventListener('message',e=>e.ports[0]?.postMessage('7f7733919bd8cfba'))
+self.addEventListener('message',e=>e.ports[0]?.postMessage('68a81b6764524d70'))
 self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url)
  if(e.request.method!=='GET'||url.origin!==root.origin||!url.pathname.startsWith(root.pathname))return
